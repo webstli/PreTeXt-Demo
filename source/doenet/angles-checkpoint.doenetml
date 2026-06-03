@@ -87,9 +87,11 @@
 
   Convert the angle from radians to degrees. 
 
-  <p> <answer symbolicEquality> 
-    <label> <m> <math simplify>$angle2/180 * pi</math> = </m> </label>
-    <math simplify> $angle1/180 * pi </math> </answer>
+  <p> 
+    <answer symbolicEquality> 
+      <label> <m> <math simplify>$angle2/180 * pi</math> = </m> </label>
+      <math simplify> $angle2 </math> 
+    </answer>
   </p>
 
 
