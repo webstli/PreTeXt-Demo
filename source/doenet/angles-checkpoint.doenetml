@@ -1,0 +1,213 @@
+<setup>
+  <select numToSelect="3" name="angles"> 30 45 60 90 120 135 150 180 210 225 240 270 300 315 330 </select>
+  <math name="angle1"> $angles[1] </math>
+  <math name="angle2"> $angles[2] </math>
+  <math name="angle3"> $angles[3] </math>
+  
+  <select name="triple"> 
+    <option>
+      <number> 3 </number>
+      <number> 4 </number>
+      <number> 5 </number>
+    </option>
+    <option>
+      <number> 5 </number>
+      <number> 12 </number>
+      <number> 13 </number>
+    </option>
+    <option>
+      <number> 8 </number>
+      <number> 15 </number>
+      <number> 17 </number>
+    </option>
+    <option>
+      <number> 7 </number>
+      <number> 24 </number>
+      <number> 25 </number>
+    </option>
+  </select>
+  <math name="a"> $triple[1][1] </math>
+  <math name="b"> $triple[1][2] </math>
+  <math name="c"> $triple[1][3] </math>
+  <selectFromSequence name="len1" step="20" from="20" to="100"/>
+  <selectFromSequence name="len2" step="20" from="20" to="100"/>
+  <select name="triangle1"> 
+    <option>
+      $len1
+      <math> </math>
+      <math> </math>
+    </option>
+    <option>
+      <math> </math>
+      $len1
+      <math> </math>
+    </option>
+    <option>
+      <math> </math>
+      <math> </math>
+      $len1
+    </option>
+  </select>
+  <select name="triangle2"> 
+    <option>
+      $len2
+      <math> </math>
+      <math> </math>
+    </option>
+    <option>
+      <math> </math>
+      $len2
+      <math> </math>
+    </option>
+    <option>
+      <math> </math>
+      <math> </math>
+      $len2
+    </option>
+  </select>
+
+  <math name="A" > $triangle1[1][1] </math>
+  <math name="B" > $triangle1[1][2] </math>
+  <math name="C" > $triangle1[1][3] </math>
+  <math name="X" > $triangle2[1][1] </math>
+  <math name="Y" > $triangle2[1][2] </math>
+  <math name="Z" > $triangle2[1][3] </math>
+  
+  
+</setup>
+
+
+<problem>
+  Convert the angle from degrees to radians. 
+   
+  <p> <answer symbolicEquality> 
+    <label> <m>$angle1^\circ =</m> </label>
+    <math simplify> $angle1/180 * pi </math> </answer>
+  </p>
+
+  Convert the angle from radians to degrees. 
+
+  <p> <answer symbolicEquality> 
+    <label> <m> <math simplify>$angle2/180 * pi</math> = </m> </label>
+    <math simplify> $angle1/180 * pi </math> </answer>
+  </p>
+
+
+</problem>
+
+<problem> 
+  Let <m>\theta </m> be the indicated angle in the right triangle below.
+  <graph displayXAxis="false" displayYAxis="false" showNavigation="false" showBorder="false">
+    <triangle vertices="(-5,-5) (-5,3) (6,-5)" draggable="false"/>
+    <math anchor="(0.5, 0)"> $c </math>
+    <math anchor="(-6, -1)"> $b </math>
+    <math anchor="(0.5, -6)"> $a </math>
+    <math anchor="(4,-4.4)"> theta</math>
+    <shortDescription> A right triangle with one angle labeled theta. The hypotenuse of the triangle is labeled $c, the side opposite theta is labeled $b, and the side adjacent theta is labeled $a. </shortDescription>
+  </graph>
+
+  Give the value of each of the following. 
+  <tabular>
+    <row>
+      <cell> <mathInput isResponse name="sin"> <label> <m> \sin \theta =</m></label> </mathInput> </cell>
+      <cell> <mathInput isResponse name="csc"> <label> <m> \csc \theta =</m></label> </mathInput> </cell>
+    </row>
+    <row>
+      <cell> <mathInput isResponse name="cos"> <label> <m> \cos \theta =</m></label> </mathInput> </cell>
+      <cell> <mathInput isResponse name="sec"> <label> <m> \sec \theta =</m></label> </mathInput> </cell>
+    </row>
+    <row>
+      <cell> <mathInput isResponse name="tan"> <label> <m> \tan \theta =</m></label> </mathInput> </cell>
+      <cell> <mathInput isResponse name="cot"> <label> <m> \cot \theta =</m></label> </mathInput> </cell>
+    </row>
+  </tabular>
+  <answer> 
+    <award>
+      <when> 
+        $sin = $b/$c and $cos = $a/$c and $tan = $b/$a and $csc = $c/$b and $sec = $c/$a and $cot = $a/$b
+      </when>
+    </award>
+  </answer>
+
+</problem>
+
+<problem>
+  Drag the slider to move the red line to the angle <math simplify> $angle3/180 * pi </math> on the unit circle below. Then give the sine and cosine of <math simplify> $angle3/180 * pi </math>.  
+  
+  <sideBySide widths="70% 30%" margins="5%"> 
+    <graph displayXAxisTickLabels="false" displayYAxisTickLabels="false" fixed>
+      <circle radius="5"/>
+      <point name="endpt" draggable="false" showCoordsWhenDragging="false" styleNumber="2"> 
+        (7 * cos($angleslider /180 *pi), 7* sin($angleslider /180 *pi))
+      </point>
+      <lineSegment endpoints="(0,0) $endpt" styleNumber="2" draggable="false"/>
+      <shortDescription> A unit circle with a red segment marking the angle $angleslider degrees. </shortDescription>
+    </graph>
+    <stack>
+      
+      <slider showValue="false" from="0" to="360" initialValue="0" showTicks="false" step="5" name="angleslider" isResponse> <label> Drag to change the angle. </label> </slider>
+
+
+  <p> <m> \sin (<math simplify> $angle3/180 * pi </math>) = </m> <mathInput name="ycoord" isResponse> <shortDescription> sine of angle </shortDescription> </mathInput> </p>
+  <p> <m> \cos (<math simplify> $angle3/180 * pi </math>) = </m><mathInput name="xcoord" isResponse> <shortDescription> cosine of angle </shortDescription> </mathInput> </p>
+
+  <answer>
+    <when>
+      <boolean allowedErrorInNumbers="10" allowedErrorIsAbsolute> $angleslider = $angle3 </boolean> 
+      and 
+      $ycoord = sin($angle3/180 *pi) 
+      and
+      $xcoord = cos($angle3/180 *pi) 
+    </when>
+  </answer>
+    </stack>
+  
+  </sideBySide>
+  
+  
+</problem>
+
+<problem>
+  Each of the special right triangles below has one given side length and two unknown side lengths. Fill in the missing side lengths. 
+
+  <graph identicalAxisScales ymin="-2" ymax="7" displayXAxis="false" displayYAxis="false" showBorder="false" showNavigation="false">
+    <triangle draggable="false" vertices="(-8,0) (-8,6) (-2,0)"/>
+    <triangle draggable="false" vertices="(0,0) (0,5) (8.6,0)"/>
+    <m anchor="(-3.5,.5)"> 45^\circ </m>
+    <m anchor="(-7.25,4.5)"> 45^\circ </m>
+    <m anchor="(6.5,.5)"> 30^\circ </m>
+    <m anchor="(.75,4)"> 60^\circ </m>
+    <m anchor="(-5,-1)"> A </m>
+    <m anchor="(-9,3)"> B </m>
+    <m anchor="(-4.5,3.5)"> C </m>
+    <m anchor="(4.3,-1)"> X </m>
+    <m anchor="(-1,2.5)"> Y </m>
+    <m anchor="(5,3)"> Z </m>
+    <shortDescription> A 45-45-90 triangle has legs A and B and hypotenuse C. A 30-60-90 triangle has shorter leg Y, longer leg X, and hypotenuse Z.</shortDescription>
+  </graph>
+
+  <tabular>
+    <row>
+      <cell> <mathInput name="AA" prefill="$A"> <label> <m> A =</m></label> </mathInput> </cell>
+      <cell> <mathInput name="XX" prefill="$X"> <label> <m> X =</m></label> </mathInput></cell>
+    </row>
+    <row>
+      <cell> <mathInput name="BB" prefill="$B"> <label> <m> B =</m></label> </mathInput></cell>
+      <cell> <mathInput name="YY" prefill="$Y"> <label> <m> Y =</m></label> </mathInput> </cell>
+    </row>
+    <row>
+      <cell> <mathInput name="CC" prefill="$C"> <label> <m> C =</m></label> </mathInput> </cell>
+      <cell> <mathInput name="ZZ" prefill="$Z"> <label> <m> Z =</m></label> </mathInput> </cell>
+    </row>
+  </tabular>
+
+  <answer> 
+    <when> 
+      $AA = $BB and $CC = sqrt(2) * $AA and
+      $XX = sqrt(3) * $YY and $ZZ = 2 * $YY
+    </when>
+  </answer>
+
+
+</problem>
+

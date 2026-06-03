@@ -5,4 +5,22 @@
 
   <p> Text of section. </p>
 
+  <exercise label="doenet-test">
+    <title>Sample doenet activity</title>
+    <dynamic>
+      <!-- version that will show in web/interactive  -->
+       <statement>
+        <!-- part of a group with statement-hint-answer-solution -->
+         <interactive label="angles-checkpoint" platform="doenetml">
+          <slate surface="doenetml">   
+            <xi:include href="doenet/angles-checkpoint.doenetml" parse="text"/>
+          </slate>   
+        </interactive>
+       </statement>
+    </dynamic>
+    <static>
+      <!-- version that will show in print -->
+    </static>
+  </exercise>
+
 </section>
