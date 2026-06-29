@@ -6,17 +6,18 @@
 
   <book xml:id="my-great-book">
     <title>My Great Book</title>
-    <subtitle>An example to get you started</subtitle>
+    <!-- <subtitle>An example to get you started</subtitle> -->
 
     <!-- Include frontmatter -->
-    <xi:include href="./frontmatter.ptx" />
+    <!-- <xi:include href="./frontmatter.ptx" /> -->
 
     <!-- Include chapters -->
     <xi:include href="./ch-chapter-title.ptx" />
 
 
     <!-- Include backmatter -->
-    <xi:include href="./backmatter.ptx" />
+    <!-- <xi:include href="./backmatter.ptx" /> -->
+     
 
   </book>
 </pretext>
